@@ -1,0 +1,8 @@
+ui/node_modules/
+ui/dist/
+bin/
+src-tauri/target/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
