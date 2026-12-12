@@ -20,10 +20,10 @@ import {
 import { useBoard } from "./useBoard.js"
 import "./chat.css"
 
-const timeFormatter = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" })
+const timeFormatter = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit" })
 
 function formatTime(value) {
-  if (!value) return "şimdi"
+  if (!value) return "now"
   return timeFormatter.format(new Date(Number(value) * 1000))
 }
 
@@ -32,7 +32,7 @@ function agentTone(name) {
 }
 
 function threadName(thread) {
-  return String(thread).replace(/^topic:/, "#").replace(/^task:/, "görev:").replace(/^finding:/, "bulgu:")
+  return String(thread).replace(/^topic:/, "#").replace(/^task:/, "task:").replace(/^finding:/, "finding:")
 }
 
 function toolEvents(tasks, findings) {
@@ -107,8 +107,8 @@ function Message({ message, reply, streaming, onStreamComplete, onReply }) {
           {reply && <div className="icma-chat-reply-quote"><MessageSquareReply size={12} /><span>{reply.author}: {reply.body}</span></div>}
           <StreamingText body={message.body} active={streaming} onComplete={onStreamComplete} />
         </div>
-        <button className="icma-chat-message-action" type="button" onClick={() => onReply(message)} aria-label={`${message.author} mesajını yanıtla`} title="Yanıtla">
-          <MessageSquareReply size={12} /> Yanıtla
+        <button className="icma-chat-message-action" type="button" onClick={() => onReply(message)} aria-label={`Reply to ${message.author}`} title="Reply">
+          <MessageSquareReply size={12} /> Reply
         </button>
       </div>
     </article>
@@ -134,7 +134,7 @@ function ToolCard({ event }) {
       {open && (
         <div className="icma-chat-tool-detail">
           <div><Bot size={12} />{event.actor}<time>{formatTime(event.at)}</time></div>
-          <p>{event.detail || "Ayrıntı kaydı bulunmuyor."}</p>
+          <p>{event.detail || "No detail has been recorded."}</p>
         </div>
       )}
     </article>
@@ -143,7 +143,7 @@ function ToolCard({ event }) {
 
 function LoadingFeed() {
   return (
-    <div className="icma-chat-loading" aria-label="Mesajlar yükleniyor" aria-busy="true">
+    <div className="icma-chat-loading" aria-label="Loading messages" aria-busy="true">
       {[0, 1, 2].map((item) => <div className="icma-chat-skeleton" key={item}><span /><div><i /><i /></div></div>)}
     </div>
   )
@@ -242,7 +242,7 @@ export default function ChatPanel({
       stickToBottom.current = true
       window.setTimeout(scrollToBottom, 0)
     } else {
-      setSendError("Mesaj board’a yazılamadı. Metni koruduk; bağlantıyı kontrol edip yeniden deneyin.")
+      setSendError("The message could not be written to the board. Your draft is preserved; check the connection and try again.")
     }
   }
 
@@ -256,22 +256,22 @@ export default function ChatPanel({
   const connected = board.status === "connected"
 
   return (
-    <section className="icma-chat" aria-label="icma ajan tartışması">
+    <section className="icma-chat" aria-label="icma agent discussion">
       <header className="icma-chat-header">
         <div className="icma-chat-context">
           <MessagesSquare size={15} aria-hidden="true" />
-          <select value={activeThread} onChange={(event) => { setActiveThread(event.target.value); setReplyTo(null); stickToBottom.current = true }} aria-label="Tartışma kanalı">
+          <select value={activeThread} onChange={(event) => { setActiveThread(event.target.value); setReplyTo(null); stickToBottom.current = true }} aria-label="Discussion channel">
             {threads.map((item) => <option value={item} key={item}>{threadName(item)}</option>)}
           </select>
         </div>
         <div className="icma-chat-header-actions">
-          <button type="button" className={`icma-chat-tool-toggle${showTools ? " is-active" : ""}`} onClick={() => setShowTools((value) => !value)} aria-pressed={showTools} title="Araç olaylarını göster veya gizle">
-            <TerminalSquare size={13} /><span>Araçlar</span>
+          <button type="button" className={`icma-chat-tool-toggle${showTools ? " is-active" : ""}`} onClick={() => setShowTools((value) => !value)} aria-pressed={showTools} title="Show or hide tool events">
+            <TerminalSquare size={13} /><span>Tools</span>
           </button>
-          <span className={`icma-chat-connection is-${board.status}`} title={board.lastSync ? `Son eşitleme: ${new Date(board.lastSync).toLocaleTimeString("tr-TR")}` : "Board eşitleniyor"}>
-            <span />{connected ? "canlı" : board.status === "error" ? "çevrimdışı" : "bağlanıyor"}
+          <span className={`icma-chat-connection is-${board.status}`} title={board.lastSync ? `Last synced: ${new Date(board.lastSync).toLocaleTimeString("en-US")}` : "Syncing with the board"}>
+            <span />{connected ? "live" : board.status === "error" ? "offline" : "connecting"}
           </span>
-          <button type="button" className="icma-chat-icon-button" onClick={() => board.refresh()} disabled={board.status === "loading"} aria-label="Board akışını yenile" title="Yenile">
+          <button type="button" className="icma-chat-icon-button" onClick={() => board.refresh()} disabled={board.status === "loading"} aria-label="Refresh board feed" title="Refresh">
             <RefreshCw size={14} className={board.status === "loading" ? "is-spinning" : ""} />
           </button>
         </div>
@@ -284,8 +284,8 @@ export default function ChatPanel({
 
       {board.status === "error" && (
         <div className="icma-chat-alert" role="alert">
-          <span>{board.error}. Akış için yeniden deneyin.</span>
-          <button type="button" onClick={() => board.refresh()}><RefreshCw size={12} />Yeniden dene</button>
+          <span>{board.error}. Retry the feed.</span>
+          <button type="button" onClick={() => board.refresh()}><RefreshCw size={12} />Retry</button>
         </div>
       )}
 
@@ -294,8 +294,8 @@ export default function ChatPanel({
           {board.status === "loading" && !timeline.length ? <LoadingFeed /> : timeline.length === 0 ? (
             <div className="icma-chat-empty">
               <MessagesSquare size={22} />
-              <strong>Bu kanalda henüz mesaj yok</strong>
-              <p>İlk mesajı yazın; ajan yanıtları ve board olayları burada görünecek.</p>
+              <strong>No messages in this channel yet</strong>
+              <p>Start the conversation. Agent replies and board events will appear here.</p>
             </div>
           ) : timeline.map((item) => item.timelineType === "message" ? (
             <Message
@@ -308,7 +308,7 @@ export default function ChatPanel({
             />
           ) : <ToolCard key={item.id} event={item} />)}
         </div>
-        {unseen > 0 && <button type="button" className="icma-chat-unseen" onClick={scrollToBottom}><ArrowDown size={13} />{unseen} yeni olay</button>}
+        {unseen > 0 && <button type="button" className="icma-chat-unseen" onClick={scrollToBottom}><ArrowDown size={13} />{unseen} new {unseen === 1 ? "event" : "events"}</button>}
       </div>
 
       <footer className="icma-chat-composer">
@@ -316,7 +316,7 @@ export default function ChatPanel({
           <div className="icma-chat-replying">
             <MessageSquareReply size={13} />
             <span><strong>{replyTo.author}</strong>{replyTo.body}</span>
-            <button type="button" onClick={() => setReplyTo(null)} aria-label="Yanıtı kapat"><X size={13} /></button>
+            <button type="button" onClick={() => setReplyTo(null)} aria-label="Cancel reply"><X size={13} /></button>
           </div>
         )}
         {sendError && <div className="icma-chat-send-error" role="alert">{sendError}</div>}
@@ -326,18 +326,18 @@ export default function ChatPanel({
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Ajanlara mesaj yazın…"
-            aria-label={`${threadName(activeThread)} kanalına mesaj`}
+            placeholder="Message the agents…"
+            aria-label={`Message ${threadName(activeThread)}`}
             rows={1}
             disabled={board.sending}
           />
-          <button type="button" className="icma-chat-send" onClick={submit} disabled={!draft.trim() || board.sending} aria-label="Mesajı gönder" title="Gönder · Enter">
+          <button type="button" className="icma-chat-send" onClick={submit} disabled={!draft.trim() || board.sending} aria-label="Send message" title="Send · Enter">
             {board.sending ? <RefreshCw size={15} className="is-spinning" /> : <Send size={15} />}
           </button>
         </div>
         <div className="icma-chat-composer-meta">
-          <span><Clock3 size={11} />{activeThread === "topic:operator" ? "operatör kanalı" : threadName(activeThread)}</span>
-          <span><Check size={11} />Enter gönderir · Shift+Enter satır ekler</span>
+          <span><Clock3 size={11} />{activeThread === "topic:operator" ? "operator channel" : threadName(activeThread)}</span>
+          <span><Check size={11} />Enter to send · Shift+Enter for a new line</span>
         </div>
       </footer>
     </section>

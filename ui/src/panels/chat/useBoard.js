@@ -51,7 +51,7 @@ export function useBoard({ project, client = boardClient, endpoint, pollInterval
     } catch (cause) {
       if (cause.name === "AbortError" || !active.current) return
       setStatus("error")
-      setError(cause.message || "Board bağlantısı kurulamadı")
+      setError(cause.message || "Could not reach the board")
     }
   }, [client, endpoint, project])
 
@@ -99,7 +99,7 @@ export function useBoard({ project, client = boardClient, endpoint, pollInterval
       await load(undefined)
       return true
     } catch (cause) {
-      setError(cause.message || "Mesaj gönderilemedi")
+      setError(cause.message || "Could not send the message")
       return false
     } finally {
       if (active.current) setSending(false)

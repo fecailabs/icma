@@ -3,7 +3,7 @@ const DEFAULT_ENDPOINT = "/api/state"
 async function readResponse(response) {
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {
-    throw new Error(data.error || `Board isteği başarısız (${response.status})`)
+    throw new Error(data.error || `Board request failed (${response.status})`)
   }
   return data
 }
