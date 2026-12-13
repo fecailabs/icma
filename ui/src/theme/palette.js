@@ -1,0 +1,70 @@
+export const palette = {
+  bg: "#0a0e14",
+  bg2: "#0d131c",
+  panel: "#111823",
+  panel2: "#0f1620",
+  line: "#1c2735",
+  line2: "#263448",
+  fg: "#c7d2e0",
+  muted: "#6b7a8d",
+  dim: "#47566a",
+  teal: "#2dd4bf",
+  sky: "#38bdf8",
+  warn: "#f59e0b",
+  ok: "#34d399",
+  danger: "#f43f5e",
+  violet: "#a78bfa",
+}
+
+export const monacoTheme = {
+  base: "vs-dark",
+  inherit: true,
+  rules: [
+    { token: "keyword", foreground: "2dd4bf" },
+    { token: "string", foreground: "34d399" },
+    { token: "number", foreground: "f59e0b" },
+    { token: "comment", foreground: "47566a", fontStyle: "italic" },
+    { token: "type", foreground: "38bdf8" },
+  ],
+  colors: {
+    "editor.background": palette.panel2,
+    "editor.foreground": palette.fg,
+    "editorLineNumber.foreground": "#2f3b4d",
+    "editorLineNumber.activeForeground": palette.teal,
+    "editor.lineHighlightBackground": "#121a24",
+    "editor.selectionBackground": "#2dd4bf33",
+    "editorCursor.foreground": palette.teal,
+    "editorWidget.background": palette.panel,
+    "editorWidget.border": palette.line2,
+    "minimap.background": palette.panel2,
+  },
+}
+
+export const xtermTheme = {
+  background: palette.panel2,
+  foreground: "#a8b6c8",
+  cursor: palette.teal,
+  cursorAccent: palette.panel2,
+  selectionBackground: "#2dd4bf40",
+  black: "#0a0e14",
+  red: palette.danger,
+  green: palette.ok,
+  yellow: palette.warn,
+  blue: palette.sky,
+  magenta: palette.violet,
+  cyan: palette.teal,
+  white: palette.fg,
+  brightBlack: palette.dim,
+  brightRed: "#fb7185",
+  brightGreen: "#6ee7b7",
+  brightYellow: "#fbbf24",
+  brightBlue: "#7dd3fc",
+  brightMagenta: "#c4b5fd",
+  brightCyan: "#5eead4",
+  brightWhite: "#e6edf5",
+}
+
+export const fonts = {
+  mono: "JetBrains Mono, ui-monospace, Menlo, monospace",
+  sans: "Inter, system-ui, Segoe UI, sans-serif",
+}

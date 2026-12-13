@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "icma ana pencere",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

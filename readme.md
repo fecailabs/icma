@@ -64,3 +64,17 @@ Veya MCP `setOrchestrator`. Orchestrator = planner rolünü yürüten istemci; m
 - `ICMA_SKILLS` — skills klasörü (varsayılan binary yanındaki `skills/`).
 - `ICMA_PROJECT` — varsayılan proje adı.
 - `ICMA_LEASE` — görev kiralama süresi saniye (varsayılan 600).
+
+## IDE (Tauri 2)
+Kabuk: Tauri 2 + React + Vite + dockview + Tailwind v4 / shadcn, teal tema.
+```
+icma serve                      # board, localhost:8787
+cargo tauri dev                 # repo kökünden; ui dev sunucusunu kendisi açar
+npm --prefix ui run dev         # sadece web önizleme (localhost:5311, /api -> 8787 proxy)
+```
+Panel sözleşmesi:
+- Her panel `ui/src/panels/<id>/index.js(x)` içinden default React bileşeni export eder; kabuk onu otomatik bulur (lazy). Dosya yoksa yer tutucu ve board görev durumu görünür.
+- Bileşen props: `project`, `endpoint` (board `/api/state`), `shell` (`project`, `setProject`, `board`, `open(id)`), `panelApi`, `containerApi`.
+- Kimlikler: agents, kanban, findings, editor, browser, terminal, chat, skills, mcp, settings (`ui/src/app/registry.js`).
+- Tema: `@/theme` (`palette`, `monacoTheme`, `xtermTheme`), shadcn primitifleri `@/components/ui`.
+- Rust komutları `src-tauri/src/<modül>.rs`; `lib.rs` içindeki `generate_handler!` listesine eklenir.
