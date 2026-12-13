@@ -1,0 +1,20 @@
+.ag,.kb,.fd{
+  --p-bg:var(--bg,#0e0e10);
+  --p-panel:var(--panel,#141416);
+  --p-panel2:var(--panel-2,var(--panel2,#1a1a1d));
+  --p-line:var(--line,rgba(255,255,255,.08));
+  --p-fg:var(--fg,#e8e8ea);
+  --p-muted:var(--muted,#8b8b93);
+  --p-accent:var(--accent,var(--teal,#3dd68c));
+  --p-warn:var(--warn,#e6b35a);
+  --p-danger:var(--danger,var(--crit,#f07178));
+  --p-mono:var(--mono,"JetBrains Mono",ui-monospace,Menlo,monospace);
+  --p-sans:var(--sans,Inter,system-ui,"Segoe UI",sans-serif);
+}
+.ag,.kb,.fd{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--p-panel2);color:var(--p-fg);font-family:var(--p-sans);font-size:13px;line-height:1.45;container-type:inline-size;scrollbar-width:thin;scrollbar-color:var(--p-line) transparent}
+.ag *,.kb *,.fd *{box-sizing:border-box}
+.ag button,.kb button,.fd button{font:inherit;color:inherit;margin:0}
+.ag ::-webkit-scrollbar,.kb ::-webkit-scrollbar,.fd ::-webkit-scrollbar{width:8px;height:8px}
+.ag ::-webkit-scrollbar-thumb,.kb ::-webkit-scrollbar-thumb,.fd ::-webkit-scrollbar-thumb{background:var(--p-line);border-radius:4px}
+.ag :focus-visible,.kb :focus-visible,.fd :focus-visible{outline:1px solid var(--p-accent);outline-offset:-1px}
+@media (prefers-reduced-motion:reduce){.ag *,.kb *,.fd *{animation:none!important;transition:none!important}}
